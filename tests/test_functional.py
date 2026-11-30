@@ -85,3 +85,11 @@ def test_apartment_has_any_bills():
 
     has_bills = manager.has_any_bills('apart-polanka', 2025, 3)
     assert has_bills == False
+
+def test_transfer_values():
+    manager = Manager(Parameters())
+    assert manager.create_transfer(99.99, "2027-01-23", 2025, 1, "tenant-1")==False
+    assert manager.create_transfer(10000.01, "2027-01-23", 2025, 1, "tenant-1")==False
+    assert manager.create_transfer(10000, "2027-01-23", 2025, 1, "tenant-1")==True
+    assert manager.create_transfer(100, "2027-01-23", 2025, 1, "tenant-1")==True
+    assert manager.create_transfer(5000, "2027-01-23", 2025, 1, "tenant-1")==True
