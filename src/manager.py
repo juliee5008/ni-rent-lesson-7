@@ -117,5 +117,5 @@ class Manager:
         if value_pln < 100 or value_pln > 10000:
             return False
         
-        self.transfers.append(Transfer(amount_pln=value_pln, date=date, settlement_year=year, settlement_month=month, tenant=tenant))
+        self.transfers.append(Transfer(amount_pln=value_pln, date=date, settlement_year=year, settlement_month=month, tenant=tenant, type='deposit'))
         return True
