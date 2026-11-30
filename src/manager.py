@@ -112,3 +112,10 @@ class Manager:
         if apartment_key not in self.apartments:
             raise ValueError("Apartment key does not exist")
         return any([bill for bill in self.bills if bill.apartment == apartment_key and bill.settlement_year == year and bill.settlement_month == month])
+
+    def create_transfer(self, value_pln:float, date: str, year:int, month:int, tenant:str) -> bool:
+        if value_pln < 100 or value_pln > 10000:
+            return False
+        
+        self.transfers.append(Transfer(amount_pln=value_pln, date=date, settlement_year=year, settlement_month=month, tenant=tenant))
+        return True
